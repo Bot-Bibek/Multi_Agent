@@ -1,6 +1,5 @@
-from src.tools.tools import web_search, scrape_url
+from src.pipeline.pipeline import run_research_pipeline
 
-results = scrape_url.invoke(
-    "https://economictimes.indiatimes.com/markets/stocks/news/rs-7000-crore-bet-on-10-smallcap-stocks-where-indias-mutual-fund-managers-are-finding-their-next-opportunities/articleshow/136838524.cms"
-)
-print(results)
+
+topic = "The impact of AI on the job market in 2026"
+run_research_pipeline(topic)

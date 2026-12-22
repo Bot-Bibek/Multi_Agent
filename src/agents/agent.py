@@ -8,21 +8,23 @@ from src.tools.tools import scrape_url, web_search
 
 load_dotenv()
 
-# Model Initialization
-MODEL = "qwen/qwen3.8-27b"
 
 # Agent: short, precise tool-using turns without thinking mode
 agent_llm = ChatGroq(
-    model=MODEL, temperature=0, max_tokens=2000, reasoning_effort="none", max_retries=3
+    model="qwen/qwen3.8-27b",
+    temperature=0,
+    max_tokens=800,
+    reasoning_effort="none",
+    max_retries=6,
 )
 
 # Writer
 writer_llm = ChatGroq(
-    model=MODEL,
+    model="openai/gpt-oss-120b",
     temperature=0.3,
-    max_tokens=6000,
-    reasoning_effort="none",
-    max_retries=3,
+    max_tokens=3000,
+    reasoning_effort="low",
+    max_retries=6,
 )
 
 SEARCH_PROMPT = """You are a research search specialist.
